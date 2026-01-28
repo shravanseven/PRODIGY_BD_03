@@ -1,6 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import authRoutes from "./routes/authRoutes.js"
+
+
 
 dotenv.config();
 
@@ -18,6 +21,8 @@ app.get("/health", (req, res) => {
     message: "Backend is running"
   });
 });
+
+app.use("/api/auth", authRoutes);
 
 const PORT = 5000;
 
